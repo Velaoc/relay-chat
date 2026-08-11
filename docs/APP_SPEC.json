@@ -1,0 +1,63 @@
+{
+  "name": "Relay",
+  "purpose": "ChatGPT-style chat for signed-in users: start conversations, send messages, and watch assistant replies stream back chunk-by-chunk through a pluggable AI provider adapter. The demo provider returns canned replies out of the box; the OpenAI-compatible provider activates by setting an API key — swapping the key is the only change needed.",
+  "actors": [
+    "User (signs in with Google/GitHub OAuth)",
+    "AI assistant (external provider, behind an adapter)"
+  ],
+  "entities": [
+    {
+      "name": "User",
+      "relationships": [
+        "has many conversations",
+        "authenticates via OAuth (Google/GitHub)"
+      ]
+    },
+    {
+      "name": "Conversation",
+      "relationships": [
+        "belongs to user",
+        "has many messages",
+        "auto-titled from first user message"
+      ]
+    },
+    {
+      "name": "Message",
+      "relationships": [
+        "belongs to conversation",
+        "role is user or assistant",
+        "content is the message body"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Sign in with Google or GitHub",
+      "description": "OAuth account linking provided by the foundation"
+    },
+    {
+      "name": "Start a conversation",
+      "description": "New chat from the sidebar; auto-titled from the first message"
+    },
+    {
+      "name": "Send a message and watch the reply stream back",
+      "description": "User message saved instantly; assistant reply streams word-by-word via the provider adapter"
+    },
+    {
+      "name": "Resume past conversations",
+      "description": "Sidebar history lists every conversation; opening one restores the full thread"
+    },
+    {
+      "name": "Delete a conversation",
+      "description": "Remove a conversation and its messages"
+    }
+  ],
+  "modules": [],
+  "integrations": [
+    {
+      "name": "ai_provider",
+      "demo_adapter": true
+    }
+  ],
+  "seed_demo": "No seeded accounts (OAuth sign-in). Development shows an honest empty state; a dev-only demo conversation is available for visual verification of the thread UI."
+}
